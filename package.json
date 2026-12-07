@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "@tiptap/extension-placeholder": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "lucide-react": "^1.80.0",
+    "react-router-dom": "^7.18.7"
+  }
+}
