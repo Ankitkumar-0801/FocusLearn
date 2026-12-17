@@ -472,7 +472,7 @@ export default function useStudyPlayer({ recordLessonCompletion }) {
 
   return {
     urlInput, setUrlInput, loadVideo, loadError,
-    videoUrl, videoId, playlistId, reloadKey, videoTitle,
+    videoUrl, videoId, activeVideoId, playlistId, reloadKey, videoTitle,
     handleReady, handleStateChange, pauseVideo,
     episodeList, currentEpisode, completedEpisodes, playEpisode,
     bookmarks: visibleBookmarks, addBookmark, jumpToBookmark, deleteBookmark, timestampMessage,

@@ -50,31 +50,28 @@
   outline-offset: -2px;
 }
 
-.fls-topbar,
-.fls-nav {
+.fls-topbar {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
-}
-
-.fls-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 8px 12px;
+  gap: 8px;
+  padding: 4px 10px;
+  min-height: 40px;
 }
 
 .fls-brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   color: #818cf8;
+  flex-shrink: 0;
 }
 
 .fls-brand h1 {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -97,20 +94,21 @@
 .fls-timer {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 5px 4px 10px;
+  gap: 5px;
+  padding: 2px 3px 2px 8px;
   background: var(--field);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 7px;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
 .fls-timer strong {
   color: var(--text);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
+  margin-right: 2px;
 }
 
 .fls .fls-button {
@@ -118,14 +116,21 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 6px 11px;
+  padding: 5px 10px;
   border: 1px solid var(--line);
   border-radius: 7px;
   background: var(--raised);
   color: var(--text);
+  font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.fls .fls-icon-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
 }
 
 .fls .fls-button:hover {
@@ -153,7 +158,8 @@
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 7px;
-  padding: 7px 10px;
+  padding: 5px 8px;
+  font-size: 12.5px;
   outline: none;
   font-family: inherit;
   transition: border-color 0.15s ease;
@@ -169,24 +175,30 @@
 
 .fls-nav {
   display: flex;
-  gap: 4px;
-  padding: 4px 6px;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+  padding: 0 4px;
   overflow-x: auto;
-  flex-shrink: 0;
+  scrollbar-width: none;
+}
+
+.fls-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .fls-nav button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
-  padding: 7px 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 6px 8px;
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 6px;
   background: none;
   color: var(--muted);
-  font-weight: 500;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
@@ -668,10 +680,167 @@
   color: #818cf8;
 }
 
+/* ---------------- PDF READER ---------------- */
+
+.fls-pdf {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+}
+
+.fls-pdf.is-dragover {
+  outline: 2px dashed #fb7185;
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+
+.fls-pdf-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fls-pdf-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  width: 36px;
+}
+
+.fls .fls-pdf-rail-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+
+.fls .fls-pdf-rail-btn.is-active {
+  border-color: #fb7185;
+  color: #fb7185;
+}
+
+.fls-pdf-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0b101b;
+}
+
+.fls-pdf-empty {
+  flex: 1;
+}
+
+.fls-pdf-urlbar {
+  width: 100%;
+  max-width: 360px;
+  margin-top: 6px;
+}
+
+.fls-pdf-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 8px;
+}
+
+.fls-pdf-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  width: min(320px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.fls-pdf-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.fls-pdf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.fls-pdf-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fls-pdf-item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--field);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.fls-pdf-list li.active .fls-pdf-item {
+  border-color: #fb7185;
+}
+
+.fls-pdf-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fls-pdf-item small {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
 /* Phones: one panel at a time, chosen from the top tabs. */
 @media (max-width: 720px) {
   .fls .fls-desktop {
     display: none;
+  }
+
+  .fls-topbar {
+    flex-wrap: wrap;
+  }
+
+  .fls-nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    padding: 2px 0 0;
   }
 
   .fls-nav button.active:not(.current) {
@@ -699,4 +868,112 @@
 .fls .ws-panel::-webkit-scrollbar,
 .fls .ws-panel *::-webkit-scrollbar {
   display: none;
+}
+/* ---------------- AI NOTES ---------------- */
+
+.fls-ai-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  min-height: 0;
+}
+
+.fls-ai-toolbar,
+.fls-ai-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fls-ai-context {
+  resize: vertical;
+  min-height: 68px;
+  max-height: 160px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.fls-ai-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.fls-ai-editor {
+  flex: 1;
+  min-height: 120px;
+  resize: none;
+  padding: 12px 14px;
+  line-height: 1.6;
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.fls-ai-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.6;
+  font-size: 13.5px;
+}
+
+.fls-ai-preview h2 {
+  font-size: 17px;
+  color: #f472b6;
+  margin-bottom: 4px;
+}
+
+.fls-ai-preview h3 {
+  font-size: 14.5px;
+  margin-top: 8px;
+  color: var(--text);
+}
+
+.fls-ai-preview h4 {
+  font-size: 13.5px;
+  margin-top: 6px;
+  color: #cbd5e1;
+}
+
+.fls-ai-preview p {
+  color: #cbd5e1;
+}
+
+.fls-ai-preview code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--raised);
+  font-size: 12px;
+}
+
+.fls-ai-bullet {
+  display: flex;
+  gap: 8px;
+  color: #cbd5e1;
+  padding-left: 4px;
+}
+
+.fls-ai-spacer {
+  height: 4px;
+}
+
+.fls-ai-empty {
+  flex: 1;
+}
+
+.fls-spin {
+  animation: fls-spin 0.9s linear infinite;
+}
+
+@keyframes fls-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
